@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Login Page</title>
+  <link rel="stylesheet" href="Student-Login-CSS.css" />
+</head>
+<style>
+  /* Reset and base styles */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body,
+  html {
+    height: 100%;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .split-container {
+    display: flex;
+    height: 100vh;
+  }
+
+  /* Left side - image */
+  .left-panel {
+    flex: 0.7;
+    background-color: #e0f2fe;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+  }
+
+  .left-panel img {
+    width: 90%;
+    max-width: 500px;
+  }
+
+  /* Right side - form */
+  .right-panel {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f8fafc;
+  }
+
+  .login-box {
+    width: 130%;
+    max-width: 400px;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .login-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .login-box label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+
+  .login-box input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+
+  .login-box button {
+    width: 100%;
+    background-color: #2563eb;
+    color: white;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 5px;
+  }
+
+  .login-box button:hover {
+    background-color: #1d4ed8;
+  }
+
+  .links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+
+  .links a {
+    color: #2563eb;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    text-decoration: underline;
+  }
+
+  .error-message {
+    color: #dc2626;
+    background-color: #fee2e2;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+    text-align: center;
+    display: none;
+    font-size: 14px;
+  }
+</style>
+
+<body>
+  <div class="split-container">
+    <!-- Left side: Cartoon image -->
+    <div class="left-panel">
+      <img src="Student-Login-Pic.png" alt="Internship CSP Cartoon" />
+    </div>
+
+    <!-- Right side: Login form -->
+    <div class="right-panel">
+      <div class="login-box">
+        <h2>Student Login</h2>
+        <form action="student_registration_login.php" method="POST" id="loginForm">
+          <label for="username">Username or Email</label>
+          <input type="email" name="email" required>
+
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required />
+
+          <button type="submit" name="login">Sign In</button>
+          
+          <div class="error-message" id="errorMessage">Wrong credentials</div>
+
+          <div class="links">
+            <a href="New-Student-Page.html">New Student?</a>
+            <a href="Student-Forgot-Password.html">Forget Password?</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const loginForm = document.getElementById('loginForm');
+      const errorMessage = document.getElementById('errorMessage');
+      
+      // Check if URL has error parameter (you'll need to set this in your PHP)
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.has('error')) {
+        errorMessage.style.display = 'block';
+      }
+      
+      // Alternatively, handle form submission client-side for demo purposes
+      loginForm.addEventListener('submit', function(e) {
+        // In a real implementation, this would be handled by your PHP script
+        // This is just for demonstration if PHP isn't set up yet
+        e.preventDefault();
+        
+        // Simulate wrong credentials (remove this in production)
+        const email = this.elements.email.value;
+        const password = this.elements.password.value;
+        
+        if (password.length < 6) { // Example validation
+          errorMessage.style.display = 'block';
+          return false;
+        }
+        
+        // If validation passes, submit the form
+        this.submit();
+      });
+    });
+  </script>
+</body>
+
+</html>

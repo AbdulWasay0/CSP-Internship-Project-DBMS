@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f3fdf4;
+      color: #1f2937;
+    }
+
+    header {
+      background-color: #047857;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .dashboard-container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .overview {
+      background-color: #ecfdf5;
+      border: 1px solid #d1fae5;
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 30px;
+    }
+
+    .overview .card {
+      text-align: center;
+    }
+
+    .overview .card h2 {
+      font-size: 30px;
+      color: #065f46;
+    }
+
+    .overview .card p {
+      font-size: 14px;
+      color: #047857;
+      margin-top: 5px;
+    }
+
+    .section {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .box {
+      flex: 1;
+      min-width: 300px;
+      background-color: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .box h3 {
+      margin-bottom: 15px;
+      font-size: 18px;
+      color: #047857;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .box h3::after {
+      content: '▼';
+      font-size: 14px;
+      transition: transform 0.3s;
+    }
+
+    .box h3.collapsed::after {
+      transform: rotate(-90deg);
+    }
+
+    .applicants-box {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    #applicants-list, #csp-list {
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    #applicants-list.collapsed, #csp-list.collapsed {
+      max-height: 0;
+      opacity: 0;
+      margin-bottom: 0;
+    }
+
+    .applicant-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      margin-bottom: 10px;
+      background-color: #f0fdf4;
+      border-radius: 8px;
+      border: 1px solid #d1fae5;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .applicant-card:hover {
+      background-color: #e0f7eb;
+    }
+
+    .applicant-info {
+      flex: 1;
+    }
+
+    .applicant-info h4 {
+      margin-bottom: 5px;
+      color: #065f46;
+    }
+
+    .applicant-info p {
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: white;
+      padding: 25px;
+      border-radius: 10px;
+      width: 80%;
+      max-width: 600px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .modal-header h3 {
+      color: #047857;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #6b7280;
+    }
+
+    .profile-details p {
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .profile-details strong {
+      color: #047857;
+      display: inline-block;
+      width: 120px;
+    }
+
+    .status-form {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .status-form select {
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      margin-right: 10px;
+    }
+
+    .status-form button {
+      padding: 8px 15px;
+      background-color: #047857;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .status-form button:hover {
+      background-color: #065f46;
+    }
+
+    .status-pending {
+      color: #d97706;
+    }
+
+    .status-accepted {
+      color: #059669;
+    }
+
+    .status-rejected {
+      color: #dc2626;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">Employee Dashboard</div>
+    <nav>
+      <a href="Employee-Dashboard.html">Dashboard</a>
+      <a href="Employee-CSP.html">CSP</a>
+      <a href="Employee-Internship.html">Interns</a>
+      <a href="Choose.html">Logout</a>
+    </nav>
+  </header>
+
+  <div class="dashboard-container">
+    <!-- Overview (Dynamic) -->
+    <div class="overview">
+      <div class="card">
+        <h2 id="students">0</h2>
+        <p>Active Interns</p>
+      </div>
+      <div class="card">
+        <h2 id="employees">0</h2>
+        <p>Total Employees</p>
+      </div>
+      <div class="card">
+        <h2 id="internships">0</h2>
+        <p>Internships Uploaded</p>
+      </div>
+      <div class="card">
+        <h2 id="csps">0</h2>
+        <p>CSP Activities</p>
+      </div>
+    </div>
+
+    <!-- Applicants Section -->
+    <div class="box applicants-box">
+      <h3 id="applicants-toggle">Internship Applicants</h3>
+      <div id="applicants-list">
+        <!-- Applicant cards will be dynamically inserted here -->
+      </div>
+    </div>
+    
+    <!-- CSP Applicants Section -->
+    <div class="box applicants-box">
+      <h3 id="csp-toggle">CSP Applicants</h3>
+      <div id="csp-list">
+        <!-- CSP applicant cards will be dynamically inserted here -->
+      </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Applicant Profile</h3>
+          <button class="close-btn" id="closeModal">&times;</button>
+        </div>
+        <div class="profile-details" id="profileDetails">
+          <!-- Profile details will be inserted here -->
+        </div>
+        <div class="status-form">
+          <h4>Update Application Status</h4>
+          <form id="statusUpdateForm">
+            <input type="hidden" id="applicantId">
+            <input type="hidden" id="applicantType" value="internship">
+            <select id="statusSelect">
+              <option value="Pending">Pending</option>
+              <option value="Accepted">Accepted</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+            <button type="submit">Update Status</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // Load overview counts
+    function fetchAndSetCount(url, elementId) {
+      fetch(url)
+        .then(res => res.json())
+        .then(data => {
+          const keys = Object.keys(data);
+          if (keys.length > 0) {
+            document.getElementById(elementId).innerText = data[keys[0]];
+          } else {
+            document.getElementById(elementId).innerText = "N/A";
+          }
+        })
+        .catch(err => {
+          console.error(`Error fetching ${url}:`, err);
+          document.getElementById(elementId).innerText = "N/A";
+        });
+    }
+
+    // Initialize counts
+    fetchAndSetCount("active_interns.php", "students");
+    fetchAndSetCount("get_employee_count.php", "employees");
+    fetchAndSetCount("get_internship_count.php", "internships");
+    fetchAndSetCount("get_csp_count.php", "csps");
+
+    // Toggle applicants list visibility
+    const applicantsToggle = document.getElementById('applicants-toggle');
+    const applicantsList = document.getElementById('applicants-list');
+    const cspToggle = document.getElementById('csp-toggle');
+    const cspList = document.getElementById('csp-list');
+
+    applicantsToggle.addEventListener('click', function() {
+      this.classList.toggle('collapsed');
+      applicantsList.classList.toggle('collapsed');
+    });
+
+    cspToggle.addEventListener('click', function() {
+      this.classList.toggle('collapsed');
+      cspList.classList.toggle('collapsed');
+    });
+
+    // Load applicants data
+    function loadApplicants() {
+      fetch('get_applicants.php')
+        .then(response => response.json())
+        .then(data => {
+          applicantsList.innerHTML = '';
+
+          if (data.length === 0) {
+            applicantsList.innerHTML = '<p>No internship applicants found.</p>';
+            return;
+          }
+
+          data.forEach(applicant => {
+            const applicantCard = document.createElement('div');
+            applicantCard.className = 'applicant-card';
+
+            let statusClass = '';
+            if (applicant.status === 'Pending') statusClass = 'status-pending';
+            else if (applicant.status === 'Accepted') statusClass = 'status-accepted';
+            else if (applicant.status === 'Rejected') statusClass = 'status-rejected';
+
+            applicantCard.innerHTML = `
+              <div class="applicant-info">
+                <h4>${applicant.student_name}</h4>
+                <p>Semester: ${applicant.semester} | CGPA: ${applicant.cgpa}</p>
+                <p>Status: <span class="${statusClass}">${applicant.status}</span></p>
+              </div>
+            `;
+
+            applicantCard.addEventListener('click', () => {
+              showProfile(applicant.id, 'internship');
+            });
+            applicantsList.appendChild(applicantCard);
+          });
+        })
+        .catch(error => {
+          console.error('Error loading internship applicants:', error);
+          applicantsList.innerHTML = '<p>Error loading internship applicants. Please try again.</p>';
+        });
+    }
+
+    // Load CSP applicants data - Updated version
+    function loadCSPApplicants() {
+      fetch('get_csp_applications.php')
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Network response was not ok');
+          }
+          return response.json();
+        })
+        .then(data => {
+          console.log('CSP Applicants Data:', data);
+          cspList.innerHTML = '';
+
+          if (!data || data.length === 0) {
+            cspList.innerHTML = '<p>No CSP applicants found.</p>';
+            return;
+          }
+
+          data.forEach(applicant => {
+            const applicantCard = document.createElement('div');
+            applicantCard.className = 'applicant-card';
+
+            let statusClass = 'status-pending';
+            if (applicant.Status === 'Accepted') statusClass = 'status-accepted';
+            else if (applicant.Status === 'Rejected') statusClass = 'status-rejected';
+
+            applicantCard.innerHTML = `
+              <div class="applicant-info">
+                <h4>${applicant.Name || 'N/A'}</h4>
+                <p>Semester: ${applicant.Semester || 'N/A'} | Department: ${applicant.Department || 'N/A'}</p>
+                <p>Status: <span class="${statusClass}">${applicant.Status || 'Pending'}</span></p>
+              </div>
+            `;
+
+            applicantCard.addEventListener('click', () => {
+              showProfile(applicant.Student_ID, 'csp');
+            });
+
+            cspList.appendChild(applicantCard);
+          });
+        })
+        .catch(error => {
+          console.error('Error loading CSP applicants:', error);
+          cspList.innerHTML = '<p>Error loading CSP applicants. Please check console for details.</p>';
+        });
+    }
+
+    // Show profile modal
+    function showProfile(applicantId, type) {
+      const endpoint = type === 'csp' ? 'get_csp_applicant_details.php' : 'get_applicant_details.php';
+      
+      fetch(`${endpoint}?id=${applicantId}`)
+        .then(response => response.json())
+        .then(data => {
+          if (data.error) {
+            throw new Error(data.error);
+          }
+
+          const profileDetails = document.getElementById('profileDetails');
+          let detailsHTML = '';
+
+          if (type === 'csp') {
+            detailsHTML = `
+              <p><strong>Student ID:</strong> ${data.Student_ID || 'N/A'}</p>
+              <p><strong>Name:</strong> ${data.Name || 'N/A'}</p>
+              <p><strong>Semester:</strong> ${data.Semester || 'N/A'}</p>
+              <p><strong>Department:</strong> ${data.Department || 'N/A'}</p>
+              <p><strong>Status:</strong> <span class="status-${data.Status ? data.Status.toLowerCase() : 'pending'}">${data.Status || 'N/A'}</span></p>
+            `;
+          } else {
+            detailsHTML = `
+              <p><strong>Name:</strong> ${data.student_name || 'N/A'}</p>
+              <p><strong>Semester:</strong> ${data.semester || 'N/A'}</p>
+              <p><strong>CGPA:</strong> ${data.cgpa || 'N/A'}</p>
+              <p><strong>Status:</strong> <span class="status-${data.status ? data.status.toLowerCase() : 'pending'}">${data.status || 'N/A'}</span></p>
+            `;
+          }
+
+          profileDetails.innerHTML = detailsHTML;
+          document.getElementById('applicantId').value = applicantId;
+          document.getElementById('applicantType').value = type;
+          document.getElementById('statusSelect').value = data.Status || data.status || 'Pending';
+          document.getElementById('profileModal').style.display = 'flex';
+        })
+        .catch(error => {
+          console.error('Error loading profile:', error);
+          alert('Error loading profile details: ' + error.message);
+        });
+    }
+
+    // Handle status update form submission
+    document.getElementById('statusUpdateForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const applicantId = document.getElementById('applicantId').value;
+      const applicantType = document.getElementById('applicantType').value;
+      const newStatus = document.getElementById('statusSelect').value;
+
+      const endpoint = applicantType === 'csp' ? 'update_csp_status.php' : 'update_status.php';
+      
+      fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          id: applicantId,
+          status: newStatus
+        })
+      })
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            alert('Status updated successfully!');
+            if (applicantType === 'csp') {
+              loadCSPApplicants();
+            } else {
+              loadApplicants();
+            }
+            document.getElementById('profileModal').style.display = 'none';
+          } else {
+            throw new Error(data.message || 'Update failed');
+          }
+        })
+        .catch(error => {
+          console.error('Error updating status:', error);
+          alert('Error updating status: ' + error.message);
+        });
+    });
+
+    // Close modal
+    document.getElementById('closeModal').addEventListener('click', function() {
+      document.getElementById('profileModal').style.display = 'none';
+    });
+
+    // Close modal when clicking outside
+    window.addEventListener('click', function(event) {
+      if (event.target === document.getElementById('profileModal')) {
+        document.getElementById('profileModal').style.display = 'none';
+      }
+    });
+
+    // Load applicants when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      loadApplicants();
+      loadCSPApplicants();
+    });
+  </script>
+</body>
+</html>

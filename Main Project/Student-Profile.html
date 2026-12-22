@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Profile</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9fafb;
+      color: #1f2937;
+    }
+
+    .navbar {
+      background-color: #1d4ed8;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .nav-links a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      transition: background 0.2s;
+    }
+
+    .nav-links a:hover {
+      background-color: #3b82f6;
+    }
+
+    .profile-container {
+      padding: 40px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .profile-container h2 {
+      margin-bottom: 30px;
+      font-size: 28px;
+      color: #1e3a8a;
+      text-align: center;
+    }
+
+    .profile-section {
+      margin-bottom: 40px;
+    }
+
+    .profile-section h3 {
+      margin-bottom: 15px;
+      font-size: 20px;
+      color: #2563eb;
+      text-align: center;
+    }
+
+    .info-item {
+      background-color: #e0e7ff;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+
+    .info-item label {
+      font-weight: 600;
+      color: #374151;
+      font-size: 14px;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .info-item span {
+      font-size: 15px;
+      color: #1f2937;
+      display: block;
+      padding: 5px;
+      background-color: #f1f5f9;
+      border-radius: 4px;
+    }
+
+    #message {
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #ecfccb;
+      color: #3f6212;
+      border: 1px solid #a3e635;
+      border-radius: 6px;
+      display: none;
+    }
+
+    .edit-form {
+      margin-top: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: #1e3a8a;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+
+    .form-buttons {
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    .form-buttons button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .save-btn {
+      background-color: #2563eb;
+      color: white;
+    }
+
+    .save-btn:hover {
+      background-color: #1e40af;
+    }
+
+    .cancel-btn {
+      background-color: #f87171;
+      color: white;
+      margin-left: 10px;
+    }
+
+    .cancel-btn:hover {
+      background-color: #dc2626;
+    }
+
+    .edit-button-container {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    #editButton {
+      padding: 8px 16px;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .empty-profile {
+      text-align: center;
+      color: #6b7280;
+      font-style: italic;
+      padding: 20px;
+      background-color: #f3f4f6;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="logo">CSP & Internship Portal</div>
+    <nav class="nav-links">
+      <a href="Student-Dashboard.html">Dashboard</a>
+      <a href="Student-Profile.html">Profile</a>
+      <a href="Student-Activity.html">Activities</a>
+      <a href="Student-Internship.html">Internships</a>
+      <a href="Choose.html">Logout</a>
+    </nav>
+  </header>
+
+  <!-- Profile Display -->
+  <main class="profile-container">
+    <h2>Student Profile</h2>
+
+    <div id="profileDisplay" style="display: none;">
+      <div class="profile-section">
+        <h3>Personal Information</h3>
+        <div class="info-item">
+          <label>Full Name</label>
+          <span id="full_name"></span>
+        </div>
+        <div class="info-item">
+          <label>Semester</label>
+          <span id="semester"></span>
+        </div>
+        <div class="info-item">
+          <label>CGPA</label>
+          <span id="cgpa"></span>
+        </div>
+        <div class="info-item">
+          <label>Department</label>
+          <span id="department"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="emptyProfile" class="empty-profile">
+      No profile information available. Please create your profile.
+    </div>
+
+    <div id="message"></div>
+
+    <div class="edit-form" id="editForm">
+      <h3>Internship Form</h3>
+      <form id="profileForm" action="Apply_internship.php" method="POST">
+        <div class="form-group">
+          <label for="edit_full_name">Full Name</label>
+          <input type="text" id="edit_full_name" name="full_name" required />
+        </div>
+        <div class="form-group">
+          <label for="edit_semester">Semester</label>
+          <input type="text" id="edit_semester" name="semester" required />
+        </div>
+        <div class="form-group">
+          <label for="edit_cgpa">CGPA</label>
+          <input type="number" step="0.01" id="edit_cgpa" name="cgpa" required min="0" max="4.00" />
+        </div>
+        <div class="form-group">
+          <label for="edit_department">Department</label>
+          <input type="text" id="edit_department" name="department" required />
+        </div>
+        <div class="form-buttons">
+          <button type="submit" class="save-btn">Submit</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const editForm = document.getElementById('editForm');
+      const message = document.getElementById('message');
+      const profileDisplay = document.getElementById('profileDisplay');
+      const emptyProfile = document.getElementById('emptyProfile');
+
+      // Initially show empty profile message and hide display
+      profileDisplay.style.display = 'none';
+      emptyProfile.style.display = 'block';
+      editForm.style.display = 'block';
+
+      // Handle form submission
+      document.getElementById('profileForm').addEventListener('submit', function(e) {
+        // Update displayed info before submitting to server
+        const fullName = document.getElementById('edit_full_name').value;
+        const semester = document.getElementById('edit_semester').value;
+        const cgpa = document.getElementById('edit_cgpa').value;
+        const department = document.getElementById('edit_department').value;
+
+        document.getElementById('full_name').textContent = fullName;
+        document.getElementById('semester').textContent = semester;
+        document.getElementById('cgpa').textContent = cgpa;
+        document.getElementById('department').textContent = department;
+
+        // Show profile display and hide empty message
+        profileDisplay.style.display = 'block';
+        emptyProfile.style.display = 'none';
+
+        // Show success message
+        message.style.display = 'block';
+        message.textContent = 'Profile submitted successfully';
+        message.style.backgroundColor = '#ecfccb';
+        message.style.color = '#3f6212';
+        message.style.borderColor = '#a3e635';
+
+        // Hide the message after 3 seconds
+        setTimeout(() => {
+          message.style.display = 'none';
+        }, 3000);
+      });
+    });
+  </script>
+</body>
+</html>

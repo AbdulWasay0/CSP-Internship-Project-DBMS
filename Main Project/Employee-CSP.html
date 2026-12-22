@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee CSP Management</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0fdf4;
+      color: #1f2937;
+    }
+
+    header {
+      background-color: #047857;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .tabs button {
+      background-color: #047857;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 0 5px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .tabs button.active {
+      background-color: #065f46;
+    }
+
+    .tab-content {
+      display: none;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .request,
+    .csp-item {
+      border: 1px solid #d1fae5;
+      background: #ecfdf5;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-right: 10px;
+      font-weight: 500;
+    }
+
+    .approve {
+      background-color: #10b981;
+      color: white;
+    }
+
+    .reject {
+      background-color: #ef4444;
+      color: white;
+    }
+
+    .edit {
+      background-color: #2563eb;
+      color: white;
+    }
+
+    .delete {
+      background-color: #f87171;
+      color: white;
+    }
+
+    .edit-form {
+      margin-top: 10px;
+      display: none;
+      animation: slide 0.3s ease-in-out;
+    }
+
+    @keyframes slide {
+      from {
+        opacity: 0;
+        transform: scaleY(0.8);
+      }
+
+      to {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+    }
+
+    .edit-form input,
+    .edit-form textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+
+    form button {
+      background-color: #047857;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background-color: #065f46;
+    }
+
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: #2563eb;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      display: none;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">Employee Dashboard</div>
+    <nav>
+      <a href="Employee-Dashboard.html">Dashboard</a>
+      <a href="Employee-Csp.html">CSP</a>
+      <a href="Employee-Internship.html">Interns</a>
+      <a href="Choose.html">Logout</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="active" onclick="showTab('requests', event)">View Requests</button>
+      <button onclick="showTab('upload', event)">Upload CSP</button>
+      <button onclick="showTab('modify', event)">Modify CSP</button>
+    </div>
+
+    <div class="tab-content active" id="requests">
+      <h3>Student CSP Requests</h3>
+      <div id="requestList">
+        <!-- Dynamically loaded requests will appear here -->
+      </div>
+    </div>
+
+    <div class="tab-content" id="upload">
+      <h3>Upload New CSP Activity</h3>
+      <form id="uploadForm">
+        <input type="text" id="cspTitle" name="title" placeholder="CSP Title" required />
+        <input type="date" id="cspDate" name="activity_date" required />
+        <textarea id="cspDesc" name="description" placeholder="Activity Description" rows="5" required></textarea>
+        <button type="submit">Upload</button>
+      </form>
+    </div>
+
+    <div class="tab-content" id="modify">
+      <h3>Modify Existing CSPs</h3>
+      <div id="cspList"></div>
+    </div>
+  </div>
+
+  <div class="notification" id="notification"></div>
+
+  <script>
+    function showTab(tabId, event) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.tabs button').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      event.currentTarget.classList.add('active');
+      if (tabId === 'modify') {
+        loadCSPList();
+      } else if (tabId === 'requests') {
+        loadRequestList();
+      }
+    }
+
+    function showNotification(message) {
+      const notification = document.getElementById('notification');
+      notification.textContent = message;
+      notification.style.display = 'block';
+      setTimeout(() => {
+        notification.style.display = 'none';
+      }, 3000);
+    }
+
+    async function loadRequestList() {
+      try {
+        const response = await fetch('fetch_csp_requests.php');
+        const requests = await response.json();
+        const requestList = document.getElementById('requestList');
+        requestList.innerHTML = '';
+        if (requests.length === 0) {
+          requestList.innerHTML = '<p>No pending CSP requests.</p>';
+          return;
+        }
+        requests.forEach(req => {
+          const div = document.createElement('div');
+          div.className = 'request';
+          div.setAttribute('data-id', req.id);
+          div.innerHTML = `
+            <p><strong>Student:</strong> ${req.student_name}</p>
+            <p><strong>Activity:</strong> ${req.activity_title}</p>
+            <button class="btn approve" onclick="handleRequest(this, 'Approved', ${req.id})">Approve</button>
+            <button class="btn reject" onclick="handleRequest(this, 'Rejected', ${req.id})">Reject</button>
+          `;
+          requestList.appendChild(div);
+        });
+      } catch (error) {
+        console.error('Error loading CSP requests:', error);
+        showNotification('Failed to load CSP requests');
+      }
+    }
+
+    async function handleRequest(btn, status, requestId) {
+      try {
+        const response = await fetch('handle_csp_request.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: requestId, status })
+        });
+        const result = await response.json();
+        if (result.success) {
+          showNotification(`Request ${status} successfully`);
+          btn.closest('.request').remove();
+        } else {
+          showNotification(result.error || `Failed to ${status.toLowerCase()} request`);
+        }
+      } catch (error) {
+        console.error(`Error handling request (${status}):`, error);
+        showNotification(`Failed to ${status.toLowerCase()} request`);
+      }
+    }
+
+    function toggleEdit(btn) {
+      const form = btn.closest('.csp-item').querySelector('.edit-form');
+      form.style.display = form.style.display === 'block' ? 'none' : 'block';
+    }
+
+    async function deleteCSP(btn) {
+      const item = btn.closest('.csp-item');
+      const id = item.getAttribute('data-id');
+
+      if (!id || isNaN(id)) {
+        showNotification('Invalid CSP ID');
+        return;
+      }
+
+      if (confirm('Are you sure you want to delete this CSP activity?')) {
+        try {
+          const response = await fetch('delete_csp.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id })
+          });
+          const result = await response.json();
+          if (result.success) {
+            showNotification(result.success);
+            item.remove();
+          } else {
+            showNotification(result.error || 'Failed to delete CSP activity');
+          }
+        } catch (error) {
+          console.error('Error deleting CSP:', error);
+          showNotification('Failed to delete CSP activity: ' + error.message);
+        }
+      }
+    }
+
+    async function saveEdit(btn) {
+      const item = btn.closest('.csp-item');
+      const id = item.getAttribute('data-id');
+      const inputs = item.querySelectorAll('.edit-form input, .edit-form textarea');
+      const title = inputs[0].value.trim();
+      const date = inputs[1].value;
+      const desc = inputs[2].value.trim();
+
+      if (!title || !date || !desc) {
+        showNotification('Please fill in all fields');
+        return;
+      }
+
+      try {
+        const response = await fetch('update_csp.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id, title, activity_date: date, description: desc })
+        });
+        const result = await response.json();
+        if (result.success) {
+          showNotification(result.success);
+          loadCSPList();
+        } else {
+          showNotification(result.error || 'Failed to save CSP changes');
+        }
+      } catch (error) {
+        console.error('Error saving CSP:', error);
+        showNotification('Error saving changes: ' + error.message);
+      }
+    }
+
+    async function loadCSPList() {
+      try {
+        const response = await fetch('fetch_csp.php');
+        const data = await response.json();
+        const container = document.getElementById('cspList');
+        container.innerHTML = '';
+        if (data.length === 0) {
+          container.innerHTML = '<p>No CSP activities found.</p>';
+          return;
+        }
+        data.forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'csp-item';
+          div.setAttribute('data-id', item.CSP_id);
+          div.innerHTML = `
+            <p><strong>Title:</strong> <span class="csp-title">${item.Title}</span></p>
+            <p><strong>Date:</strong> <span class="csp-date">${item.activity_date}</span></p>
+            <p><strong>Description:</strong> <span class="csp-description">${item.Description}</span></p>
+            <button class="btn edit" onclick="toggleEdit(this)">Edit</button>
+            <button class="btn delete" onclick="deleteCSP(this)">Delete</button>
+            <div class="edit-form">
+              <input type="text" name="title" value="${item.Title}" />
+              <input type="date" name="activity_date" value="${item.activity_date}" />
+              <textarea name="description" rows="3">${item.Description}</textarea>
+              <button class="btn" onclick="event.preventDefault(); saveEdit(this)">Save</button>
+              <button class="btn delete" onclick="toggleEdit(this.parentElement.previousElementSibling)">Cancel</button>
+            </div>
+          `;
+          container.appendChild(div);
+        });
+      } catch (error) {
+        console.error('Error loading CSP list:', error);
+        showNotification('Failed to load CSP list');
+      }
+    }
+
+    document.getElementById('uploadForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const title = document.getElementById('cspTitle').value.trim();
+      const date = document.getElementById('cspDate').value;
+      const desc = document.getElementById('cspDesc').value.trim();
+
+      if (!title || !date || !desc) {
+        showNotification('Please fill in all fields.');
+        return;
+      }
+
+      try {
+        const response = await fetch('insert_csp.php', {
+          method: 'POST',
+          body: new FormData(this)
+        });
+        const result = await response.json();
+        if (result.success) {
+          showNotification(result.success);
+          this.reset();
+          loadCSPList();
+        } else {
+          showNotification(result.error || 'Error uploading CSP');
+        }
+      } catch (error) {
+        console.error('Error uploading CSP:', error);
+        showNotification('Error uploading CSP: ' + error.message);
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadCSPList();
+      loadRequestList();
+    });
+  </script>
+</body>
+
+</html>

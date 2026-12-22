@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Manage Students</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f1f5f9;
+      color: #1f2937;
+    }
+    header {
+      background-color: #1e40af;
+      padding: 20px;
+      color: white;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    th {
+      background-color: #e0e7ff;
+    }
+    tr:hover {
+      background-color: #f8fafc;
+    }
+    .btn {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-right: 5px;
+    }
+    .approve { background-color: #10b981; color: white; }
+    .block { background-color: #ef4444; color: white; }
+    .unblock { background-color: #3b82f6; color: white; }
+    .edit { background-color: #2563eb; color: white; }
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 10px 16px;
+      background-color: #1e40af;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .back-btn:hover {
+      background-color: #1d4ed8;
+    }
+    .edit-form {
+      display: none;
+      margin-top: 20px;
+      background-color: #e0f2fe;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    .edit-form input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    .edit-form button {
+      background-color: #1e40af;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>Admin Panel - Manage Students</header>
+
+  <div class="container">
+    <a href="Admin-Dashboard.html" class="back-btn">&larr; Back to Dashboard</a>
+    <h2 style="margin-bottom: 20px;">Registered Students</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Semester</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="studentTable">
+        <!-- Rows will be dynamically inserted -->
+      </tbody>
+    </table>
+
+    <div class="edit-form" id="editForm">
+      <h3>Edit Student Info</h3>
+      <input type="text" id="editName" placeholder="Name">
+      <input type="email" id="editEmail" placeholder="Email">
+      <input type="text" id="editSemester" placeholder="Semester">
+      <button onclick="saveEdit()">Save Changes</button>
+    </div>
+  </div>
+
+  <script>
+    const students = [
+      { name: "Ali Raza", email: "ali@student.edu", semester: "5", status: "Pending" },
+      { name: "Sana Khan", email: "sana@student.edu", semester: "6", status: "Approved" },
+      { name: "Umar Farooq", email: "umar@student.edu", semester: "4", status: "Blocked" }
+    ];
+
+    let editingIndex = null;
+
+    function loadStudents() {
+      const table = document.getElementById("studentTable");
+      table.innerHTML = "";
+      students.forEach((student, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${student.name}</td>
+          <td>${student.email}</td>
+          <td>${student.semester}</td>
+          <td>${student.status}</td>
+          <td>
+            ${student.status === 'Pending' ? `<button class='btn approve' onclick='approveStudent(${index})'>Approve</button>` : ''}
+            ${student.status === 'Approved' ? `<button class='btn block' onclick='blockStudent(${index})'>Block</button>` : ''}
+            ${student.status === 'Blocked' ? `<button class='btn unblock' onclick='unblockStudent(${index})'>Unblock</button>` : ''}
+            <button class='btn edit' onclick='editStudent(${index})'>Edit</button>
+          </td>
+        `;
+        table.appendChild(row);
+      });
+    }
+
+    function approveStudent(index) {
+      students[index].status = "Approved";
+      loadStudents();
+    }
+
+    function blockStudent(index) {
+      students[index].status = "Blocked";
+      loadStudents();
+    }
+
+    function unblockStudent(index) {
+      students[index].status = "Approved";
+      loadStudents();
+    }
+
+    function editStudent(index) {
+      editingIndex = index;
+      document.getElementById("editName").value = students[index].name;
+      document.getElementById("editEmail").value = students[index].email;
+      document.getElementById("editSemester").value = students[index].semester;
+      document.getElementById("editForm").style.display = "block";
+    }
+
+    function saveEdit() {
+      if (editingIndex !== null) {
+        students[editingIndex].name = document.getElementById("editName").value;
+        students[editingIndex].email = document.getElementById("editEmail").value;
+        students[editingIndex].semester = document.getElementById("editSemester").value;
+        document.getElementById("editForm").style.display = "none";
+        loadStudents();
+      }
+    }
+
+    window.onload = loadStudents;
+  </script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Manage Employees</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f1f5f9;
+      color: #1f2937;
+    }
+    header {
+      background-color: #1e40af;
+      padding: 20px;
+      color: white;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 10px 16px;
+      background-color: #1e40af;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .back-btn:hover {
+      background-color: #1d4ed8;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    th {
+      background-color: #e0e7ff;
+    }
+    tr:hover {
+      background-color: #f8fafc;
+    }
+    .btn {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-right: 5px;
+    }
+    .remove { background-color: #ef4444; color: white; }
+    .edit { background-color: #3b82f6; color: white; }
+    .edit-form {
+      display: none;
+      margin-top: 20px;
+      background-color: #e0f2fe;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    .edit-form input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    .edit-form button {
+      background-color: #1e40af;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>Admin Panel - Manage Employees</header>
+
+  <div class="container">
+    <a href="Admin-Dashboard.html" class="back-btn">&larr; Back to Dashboard</a>
+    <h2 style="margin-bottom: 20px;">Registered Employees</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="employeeTable"></tbody>
+    </table>
+
+    <div class="edit-form" id="editForm">
+      <h3>Edit Employee Info</h3>
+      <input type="text" id="editName" placeholder="Name">
+      <input type="email" id="editEmail" placeholder="Email">
+      <input type="text" id="editDepartment" placeholder="Department">
+      <button onclick="saveEdit()">Save Changes</button>
+    </div>
+  </div>
+
+  <script>
+    const employees = [
+      { name: "Ahmed Iqbal", email: "ahmed@company.com", department: "Internship" },
+      { name: "Zara Jamil", email: "zara@company.com", department: "CSP Activities" },
+      { name: "Tariq Aziz", email: "tariq@company.com", department: "Support" }
+    ];
+
+    let editingIndex = null;
+
+    function loadEmployees() {
+      const table = document.getElementById("employeeTable");
+      table.innerHTML = "";
+      employees.forEach((emp, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${emp.name}</td>
+          <td>${emp.email}</td>
+          <td>${emp.department}</td>
+          <td>
+            <button class='btn edit' onclick='editEmployee(${index})'>Edit</button>
+            <button class='btn remove' onclick='removeEmployee(${index})'>Remove</button>
+          </td>
+        `;
+        table.appendChild(row);
+      });
+    }
+
+    function editEmployee(index) {
+      editingIndex = index;
+      document.getElementById("editName").value = employees[index].name;
+      document.getElementById("editEmail").value = employees[index].email;
+      document.getElementById("editDepartment").value = employees[index].department;
+      document.getElementById("editForm").style.display = "block";
+    }
+
+    function saveEdit() {
+      if (editingIndex !== null) {
+        employees[editingIndex].name = document.getElementById("editName").value;
+        employees[editingIndex].email = document.getElementById("editEmail").value;
+        employees[editingIndex].department = document.getElementById("editDepartment").value;
+        document.getElementById("editForm").style.display = "none";
+        loadEmployees();
+      }
+    }
+
+    function removeEmployee(index) {
+      if (confirm("Are you sure you want to remove this employee?")) {
+        employees.splice(index, 1);
+        loadEmployees();
+        document.getElementById("editForm").style.display = "none";
+      }
+    }
+
+    window.onload = loadEmployees;
+  </script>
+</body>
+</html>

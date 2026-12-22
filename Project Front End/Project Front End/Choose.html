@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Select User Role</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      align-items: center;
+    }
+    .row {
+      display: flex;
+      gap: 30px;
+    }
+    .card {
+      background-color: #334155;
+      color: white;
+      padding: 40px 30px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      transition: transform 0.2s;
+      min-width: 400px;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #e5e7eb;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .card button:hover {
+      background-color: #d1d5db;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="row">
+      <div class="card">
+        Student<br/>
+        <button onclick="location.href='Student-Login.html'">Sign In</button>
+      </div>
+      <div class="card">
+        Employee<br/>
+        <button onclick="location.href='Employee-Login.html'">Sign In</button>
+      </div>
+    </div>
+    <div class="card">
+      Admin<br/>
+      <button onclick="location.href='Admin-Login.html'">Sign In</button>
+    </div>
+  </div>
+</body>
+</html>

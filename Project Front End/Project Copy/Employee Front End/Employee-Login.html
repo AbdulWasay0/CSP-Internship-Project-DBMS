@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Employee Login Page</title>
+  <style>
+    /* Reset & Layout */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .split-container {
+      display: flex;
+      height: 100vh;
+    }
+
+    .left-panel {
+      flex: 0.7;
+      background-color: #d1fae5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .left-panel img {
+      width: 90%;
+      max-width: 500px;
+    }
+
+    .right-panel {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f8fafc;
+    }
+
+    .login-box {
+      width: 130%;
+      max-width: 400px;
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .login-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #047857;
+    }
+
+    .login-box label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .login-box button {
+      width: 100%;
+      background-color: #047857;
+      color: white;
+      padding: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .login-box button:hover {
+      background-color: #065f46;
+    }
+
+    .links {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .links a {
+      color: #047857;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="split-container">
+    <!-- Left side -->
+    <div class="left-panel">
+      <img src="employee-login-illustration.png" alt="Employee Portal Image" />
+    </div>
+
+    <!-- Right side -->
+    <div class="right-panel">
+      <div class="login-box">
+        <h2>Employee Login</h2>
+        <form id="employeeLoginForm">
+          <label for="username">Username or Email</label>
+          <input type="text" id="username" required />
+
+          <label for="password">Password</label>
+          <input type="password" id="password" required />
+
+          <button type="submit">Sign In</button>
+
+          <div class="links">
+            <a href="Employee-Forget.html">Forgot Password?</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("employeeLoginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+
+      const employee = JSON.parse(localStorage.getItem("employeeData"));
+
+      if (
+        employee &&
+        (employee.username === username || employee.email === username) &&
+        employee.password === password
+      ) {
+        alert("Login successful!");
+        window.location.href = "employee-dashboard.html";
+      } else {
+        alert("Invalid credentials. Please try again.");
+      }
+    });
+  </script>
+</body>
+</html>

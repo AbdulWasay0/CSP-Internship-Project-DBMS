@@ -1,0 +1,22 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="CrowFootERD" id="ERD123">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Example shape (Student entity) -->
+        <mxCell id="2" value="Student&#xa;Student_id (PK)&#xa;Name&#xa;Roll_no&#xa;Email&#xa;Phone&#xa;Gender&#xa;DOB&#xa;Age&#xa;Department&#xa;Degree&#xa;GPA" style="shape=swimlane;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="160" height="260" as="geometry" />
+        </mxCell>
+        <!-- Another example (Internship entity) -->
+        <mxCell id="3" value="Internship&#xa;Internship_id (PK)&#xa;Title&#xa;Description&#xa;Department&#xa;Location&#xa;Skills_Required&#xa;Deadline&#xa;Duration" style="shape=swimlane;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="20" width="180" height="220" as="geometry" />
+        </mxCell>
+        <!-- Relationship Line -->
+        <mxCell id="4" style="endArrow=block;html=1;" edge="1" parent="1" source="2" target="3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

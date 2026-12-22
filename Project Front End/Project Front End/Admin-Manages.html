@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Manage Users</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f1f5f9;
+      color: #1f2937;
+    }
+    header {
+      background-color: #1e40af;
+      padding: 20px;
+      color: white;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 10px 16px;
+      background-color: #1e40af;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .back-btn:hover {
+      background-color: #1d4ed8;
+    }
+    .tabs {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .tabs button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      background-color: #e0e7ff;
+      color: #1e3a8a;
+    }
+    .tabs button.active {
+      background-color: #1e40af;
+      color: white;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #dbeafe;
+      text-align: left;
+    }
+    th {
+      background-color: #eff6ff;
+    }
+    .btn {
+      padding: 5px 10px;
+      font-size: 13px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: none;
+      margin-right: 5px;
+    }
+    .block { background-color: #ef4444; color: white; }
+    .unblock { background-color: #10b981; color: white; }
+    .view { background-color: #3b82f6; color: white; }
+  </style>
+</head>
+<body>
+  <header>Admin Panel - Manage Users</header>
+  <div class="container">
+    <a href="admin-dashboard.html" class="back-btn">&larr; Back to Dashboard</a>
+
+    <div class="tabs">
+      <button onclick="showTab('students')" class="active">Students</button>
+      <button onclick="showTab('employees')">Employees</button>
+    </div>
+
+    <div id="students" class="user-table">
+      <h3>Student Users</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="studentBody"></tbody>
+      </table>
+    </div>
+
+    <div id="employees" class="user-table" style="display: none">
+      <h3>Employee Users</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="employeeBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const students = [
+      { name: "Ali Raza", email: "ali@student.edu", status: "Active" },
+      { name: "Hina Aslam", email: "hina@student.edu", status: "Blocked" }
+    ];
+
+    const employees = [
+      { name: "Zara Khan", email: "zara@company.com", status: "Active" },
+      { name: "Tariq Aziz", email: "tariq@company.com", status: "Blocked" }
+    ];
+
+    function showTab(tab) {
+      document.querySelectorAll('.user-table').forEach(div => div.style.display = 'none');
+      document.querySelectorAll('.tabs button').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(tab).style.display = 'block';
+      event.target.classList.add('active');
+    }
+
+    function loadUsers() {
+      const studentBody = document.getElementById("studentBody");
+      studentBody.innerHTML = "";
+      students.forEach((u, i) => {
+        studentBody.innerHTML += `
+          <tr>
+            <td>${u.name}</td>
+            <td>${u.email}</td>
+            <td>${u.status}</td>
+            <td>
+              <button class='btn view' onclick="alert('Viewing ${u.name}')">View</button>
+              <button class='btn ${u.status === 'Blocked' ? 'unblock' : 'block'}" onclick="toggleStudent(${i})">
+                ${u.status === 'Blocked' ? 'Unblock' : 'Block'}
+              </button>
+            </td>
+          </tr>`;
+      });
+
+      const employeeBody = document.getElementById("employeeBody");
+      employeeBody.innerHTML = "";
+      employees.forEach((u, i) => {
+        employeeBody.innerHTML += `
+          <tr>
+            <td>${u.name}</td>
+            <td>${u.email}</td>
+            <td>${u.status}</td>
+            <td>
+              <button class='btn view' onclick="alert('Viewing ${u.name}')">View</button>
+              <button class='btn ${u.status === 'Blocked' ? 'unblock' : 'block'}" onclick="toggleEmployee(${i})">
+                ${u.status === 'Blocked' ? 'Unblock' : 'Block'}
+              </button>
+            </td>
+          </tr>`;
+      });
+    }
+
+    function toggleStudent(index) {
+      students[index].status = students[index].status === "Blocked" ? "Active" : "Blocked";
+      loadUsers();
+    }
+
+    function toggleEmployee(index) {
+      employees[index].status = employees[index].status === "Blocked" ? "Active" : "Blocked";
+      loadUsers();
+    }
+
+    window.onload = loadUsers;
+  </script>
+</body>
+</html>

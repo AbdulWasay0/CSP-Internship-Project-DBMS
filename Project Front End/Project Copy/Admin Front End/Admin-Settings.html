@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Settings</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f8fafc;
+      color: #1f2937;
+    }
+    header {
+      background-color: #1e40af;
+      padding: 20px;
+      color: white;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 600px;
+      margin: 30px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 10px 16px;
+      background-color: #1e40af;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .back-btn:hover {
+      background-color: #1d4ed8;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+    button {
+      background-color: #0f766e;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0d9488;
+    }
+  </style>
+</head>
+<body>
+  <header>Admin Panel - Settings</header>
+
+  <div class="container">
+    <a href="Admin-Dashboard.html" class="back-btn">&larr; Back to Dashboard</a>
+
+    <h2 style="margin-bottom: 20px;">Change Password</h2>
+    <form onsubmit="event.preventDefault(); alert('Password updated successfully!')">
+      <label for="current">Current Password</label>
+      <input type="password" id="current" placeholder="Enter current password" required>
+
+      <label for="new">New Password</label>
+      <input type="password" id="new" placeholder="Enter new password" required>
+
+      <label for="confirm">Confirm New Password</label>
+      <input type="password" id="confirm" placeholder="Confirm new password" required>
+
+      <button type="submit">Update Password</button>
+    </form>
+  </div>
+</body>
+</html>

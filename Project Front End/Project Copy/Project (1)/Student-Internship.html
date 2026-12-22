@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Internships</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9fafb;
+      color: #1f2937;
+    }
+
+    .navbar {
+      background-color: #1d4ed8;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .nav-links a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      transition: background 0.2s;
+    }
+
+    .nav-links a:hover {
+      background-color: #3b82f6;
+    }
+
+    .container {
+      padding: 40px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .container h2 {
+      font-size: 28px;
+      margin-bottom: 30px;
+      color: #1e3a8a;
+    }
+
+    .internship-card {
+      background-color: white;
+      border-radius: 10px;
+      padding: 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .internship-card h3 {
+      margin-bottom: 8px;
+      color: #2563eb;
+    }
+
+    .internship-card p {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .desc {
+      color: #475569;
+      margin-bottom: 10px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .apply-btn, .read-more-btn {
+      background-color: #2563eb;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+
+    .read-more-btn {
+      background-color: #10b981;
+    }
+
+    .apply-btn:hover {
+      background-color: #1e40af;
+    }
+
+    .read-more-btn:hover {
+      background-color: #059669;
+    }
+
+    .apply-btn.applied {
+      background-color: #10b981;
+      cursor: not-allowed;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">CSP & Internship Portal</div>
+    <nav class="nav-links">
+      <a href="Student-Dashboard.html">Dashboard</a>
+      <a href="Student-Profile.html">Profile</a>
+      <a href="Student-Activity.html">Activities</a>
+      <a href="Student-Internship.html">Internships</a>
+      <a href="Choose.html">Logout</a>
+    </nav>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="container">
+    <h2>Available Internship Opportunities</h2>
+    <div id="internshipList"></div>
+  </main>
+
+  <script>
+    const internships = [
+      {
+        id: 1,
+        title: "Frontend Developer Intern",
+        company: "XYZ Tech",
+        date: "05-May-2025",
+        type: "Internship",
+        shortDesc: "Work on React and UI/UX projects with mentorship.",
+        fullDesc: "You will collaborate with the frontend team using React and Tailwind CSS to develop responsive web components. A chance to grow with industry professionals."
+      },
+      {
+        id: 2,
+        title: "Marketing Intern",
+        company: "Bright Brand Agency",
+        date: "10-May-2025",
+        type: "Internship",
+        shortDesc: "Assist in digital campaigns and content strategy.",
+        fullDesc: "Help with social media scheduling, SEO research, email newsletters, and analytics reporting. Suitable for business and media students."
+      },
+      {
+        id: 3,
+        title: "Data Analyst Intern",
+        company: "DataPro Solutions",
+        date: "12-May-2025",
+        type: "Internship",
+        shortDesc: "Analyze client data sets to provide insights.",
+        fullDesc: "You’ll work with large CSV datasets and generate insights using Python or Excel. Learn how to prepare summary reports and visuals for clients."
+      }
+    ];
+
+    const appliedInternships = JSON.parse(localStorage.getItem("appliedInternships") || "[]");
+
+    const listContainer = document.getElementById("internshipList");
+
+    internships.forEach(internship => {
+      const card = document.createElement("div");
+      card.className = "internship-card";
+
+      card.innerHTML = `
+        <h3>${internship.title}</h3>
+        <p><strong>Company:</strong> ${internship.company}</p>
+        <p><strong>Date:</strong> ${internship.date}</p>
+        <p><strong>Type:</strong> ${internship.type}</p>
+        <p class="desc" id="short-${internship.id}">${internship.shortDesc}</p>
+        <p class="desc hidden" id="full-${internship.id}">${internship.fullDesc}</p>
+        <div class="btn-group">
+          <button class="read-more-btn" onclick="toggleReadMore(${internship.id})">Read More</button>
+          <button class="apply-btn" id="apply-${internship.id}" onclick="applyInternship(${internship.id})">Apply</button>
+        </div>
+      `;
+
+      if (appliedInternships.includes(internship.id)) {
+        const btn = card.querySelector(`#apply-${internship.id}`);
+        btn.innerText = "Applied";
+        btn.classList.add("applied");
+        btn.disabled = true;
+      }
+
+      listContainer.appendChild(card);
+    });
+
+    function toggleReadMore(id) {
+      document.getElementById(`short-${id}`).classList.toggle("hidden");
+      document.getElementById(`full-${id}`).classList.toggle("hidden");
+    }
+
+    function applyInternship(id) {
+      const btn = document.getElementById(`apply-${id}`);
+      btn.innerText = "Applied";
+      btn.disabled = true;
+      btn.classList.add("applied");
+
+      const updated = [...appliedInternships, id];
+      localStorage.setItem("appliedInternships", JSON.stringify(updated));
+    }
+  </script>
+</body>
+</html>

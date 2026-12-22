@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Employee Dashboard</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f3fdf4;
+      color: #1f2937;
+    }
+
+    header {
+      background-color: #047857;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .dashboard-container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .overview {
+      background-color: #ecfdf5;
+      border: 1px solid #d1fae5;
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 30px;
+    }
+
+    .overview .item {
+      text-align: center;
+    }
+
+    .overview .item h2 {
+      font-size: 30px;
+      color: #065f46;
+    }
+
+    .overview .item p {
+      font-size: 14px;
+      color: #047857;
+      margin-top: 5px;
+    }
+
+    .section {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .box {
+      flex: 1;
+      min-width: 300px;
+      background-color: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .box h3 {
+      margin-bottom: 15px;
+      font-size: 18px;
+      color: #047857;
+    }
+
+    .progress-bar {
+      background-color: #e5e7eb;
+      height: 10px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      overflow: hidden;
+    }
+
+    .progress {
+      background-color: #10b981;
+      height: 100%;
+      width: 0%;
+    }
+
+    .intern-record {
+      margin-bottom: 15px;
+      padding: 10px;
+      background: #f0fdf4;
+      border: 1px solid #d1fae5;
+      border-radius: 8px;
+    }
+
+    .intern-record p {
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    .btn-detail {
+      padding: 6px 12px;
+      background-color: #047857;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-detail:hover {
+      background-color: #065f46;
+    }
+
+    .csp-buttons button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      background-color: #047857;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .csp-buttons button:hover {
+      background-color: #065f46;
+    }
+
+    .review-bar {
+      background-color: #e5e7eb;
+      height: 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .bar-approved { width: 70%; background-color: #34d399; height: 100%; }
+    .bar-rejected { width: 30%; background-color: #f87171; height: 100%; }
+
+    .pending-btn {
+      margin-top: 10px;
+      background-color: #10b981;
+      border: none;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .pending-btn:hover {
+      background-color: #059669;
+    }
+
+    .slide-box {
+      margin-top: 10px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Employee Dashboard</div>
+    <nav>
+      <a href="Employee-Dashboard.html">Dashboard</a>
+      <a href="Employee-CSP.html">CSP</a>
+      <a href="Employee-Internship.html">Interns</a>
+      <a href="Choose.html">Logout</a>
+    </nav>
+  </header>
+
+  <div class="dashboard-container">
+    <!-- Overview (Dynamic) -->
+    <div class="overview">
+      <div class="item">
+        <h2 id="internCount">N/A</h2>
+        <p>Active Interns</p>
+      </div>
+      <div class="item">
+        <h2 id="cspCount">N/A</h2>
+        <p>CSP Participants</p>
+      </div>
+      <div class="item">
+        <h2 id="completedCSP">N/A</h2>
+        <p>Completed CSPs</p>
+      </div>
+    </div>
+
+    <!-- Sections -->
+    <div class="section">
+      <!-- Tasks -->
+      <div class="box">
+        <h3>Tasks</h3>
+        <p>Task 1</p>
+        <div class="progress-bar"><div class="progress" id="task1"></div></div>
+        <p>Task 2</p>
+        <div class="progress-bar"><div class="progress" id="task2"></div></div>
+        <p>Task 3</p>
+        <div class="progress-bar"><div class="progress" id="task3"></div></div>
+      </div>
+
+      <!-- Intern Records -->
+      <div class="box">
+        <h3>Interns</h3>
+        <div class="intern-record">
+          <p><strong>Name:</strong> Ali Raza</p>
+          <p><strong>Semester:</strong> 6th</p>
+          <p><strong>Department:</strong> CS</p>
+          <button class="btn-detail">View in detail</button>
+        </div>
+        <div class="intern-record">
+          <p><strong>Name:</strong> Sana Ahmed</p>
+          <p><strong>Semester:</strong> 5th</p>
+          <p><strong>Department:</strong> SE</p>
+          <button class="btn-detail">View in detail</button>
+        </div>
+      </div>
+
+      <!-- CSP Management -->
+      <div class="box">
+        <h3>CSP Management</h3>
+        <div class="csp-buttons">
+          <button>View All CSPs</button>
+          <button>Modify CSPs</button>
+          <button>Upload CSPs</button>
+        </div>
+      </div>
+
+      <!-- Application Reviews -->
+      <div class="box">
+        <h3>Application Reviews</h3>
+        <p>Approved Requests</p>
+        <div class="review-bar"><div class="bar-approved"></div></div>
+        <p>Rejected Requests</p>
+        <div class="review-bar"><div class="bar-rejected"></div></div>
+        <button class="pending-btn" onclick="togglePending()">View Pending Requests</button>
+        <div id="pending-options" class="hidden slide-box">
+          <a href="Employee-Internship.html"><button class="pending-btn" >Internship Requests</button></a>
+          <a href="Employee-CSP.html"><button class="pending-btn" >CSP Requests</button></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // Counters
+    let interns = 0;
+    let csps = 0;
+    let completedCsps = 0;
+
+    function incrementInterns() {
+      interns++;
+      document.getElementById('internCount').innerText = interns;
+    }
+
+    function incrementCSP() {
+      csps++;
+      document.getElementById('cspCount').innerText = csps;
+    }
+
+    function incrementCompletedCSP() {
+      completedCsps++;
+      document.getElementById('completedCSP').innerText = completedCsps;
+    }
+
+    function updateTaskProgress(taskNumber, percent) {
+      const taskBar = document.getElementById(`task${taskNumber}`);
+      if (taskBar) {
+        taskBar.style.width = percent + "%";
+      }
+    }
+
+    function togglePending() {
+      const box = document.getElementById('pending-options');
+      box.classList.toggle('hidden');
+    }
+
+    // Initialize with N/A
+    document.getElementById('internCount').innerText = "N/A";
+    document.getElementById('cspCount').innerText = "N/A";
+    document.getElementById('completedCSP').innerText = "N/A";
+  </script>
+</body>
+</html>

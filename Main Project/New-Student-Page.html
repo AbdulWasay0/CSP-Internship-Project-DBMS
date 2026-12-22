@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Student Registration</title>
+</head>
+<style>
+  .form-box {
+    width: 100%;
+    max-width: 450px;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .form-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .form-box input,
+  .form-box select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+
+  .form-box .form-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .form-box .form-row input,
+  .form-box .form-row select {
+    flex: 1;
+  }
+
+  .form-box button {
+    width: 100%;
+    background-color: #2563eb;
+    color: white;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .form-box button:hover {
+    background-color: #1d4ed8;
+  }
+
+  .form-box .links {
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  .form-box .links a {
+    color: #2563eb;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .form-box .links a:hover {
+    text-decoration: underline;
+  }
+
+  /* Full-page background with faded image */
+  .registration-body {
+    background: url('illustration.svg') no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
+    height: 100vh;
+  }
+
+  /* Overlay to dim background image */
+  .registration-body .overlay {
+    background-color: rgba(255, 255, 255, 0.85);
+    /* translucent white overlay */
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+</style>
+
+<body class="registration-body">
+  <div class="overlay">
+    <div class="form-box">
+      <h2>Create Student Account</h2>
+      <form action="student_registration_login.php" method="POST">
+        <div class="form-row">
+          <input type="text" placeholder="First Name" required name="First_Name" />
+          <input type="text" placeholder="Last Name" required name="Last_Name" />
+        </div>
+        <input type="email" placeholder="Email" required name="email" />
+        <input type="Phone No." placeholder="Phone" required name="Phone_No" />
+        <div class="form-row">
+          <select name="gender" required>
+            <option value="" disabled selected>Select Gender</option>
+            <option name="male" value="m">Male</option>
+            <option name="female" value="f">Female</option>
+            <option name="other" value="o">Other</option>
+          </select>
+          <input type="date" required name="DOB"/>
+        </div>
+        <input type="password" placeholder="Password" required name="password"/>
+        <input type="password" placeholder="Confirm Password" required name="Confirm_password"/>
+        <button type="submit">Register</button>
+        <div class="links">
+          <a href="Student-Login.html">Already have an account?</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+
+</html>

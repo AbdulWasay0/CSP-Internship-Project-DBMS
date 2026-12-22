@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="student-dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<style>
+  * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f1f5f9;
+  color: #1f2937;
+}
+
+/* NAVIGATION */
+    .navbar {
+      background-color: #1d4ed8;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+    .nav-links a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      transition: background 0.2s;
+    }
+
+.nav-links a:hover {
+  background-color: #3b82f6;
+}
+
+/* MAIN */
+.dashboard-container {
+  padding: 30px 40px;
+}
+
+.dashboard-container h2 {
+  margin-bottom: 25px;
+  font-size: 24px;
+}
+
+/* GRID */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+/* CARD */
+.stat-card {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card h3 {
+  color: #2563eb;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.stat-card p {
+  font-size: 15px;
+  color: #475569;
+  margin-bottom: 10px;
+}
+
+/* PANEL BUTTON */
+.msg-toggle {
+  margin-top: 5px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* SLIDE PANELS */
+.message-panel {
+  margin-top: 10px;
+  background-color: #f1f5f9;
+  padding: 10px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.1);
+  display: none;
+  transition: all 0.3s ease-in-out;
+  font-size: 14px;
+  color: #334155;
+}
+
+.message-panel.show {
+  display: block;
+}
+
+/* DOUBLE BOX ROW */
+.double-box-row {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.expandable-box {
+  flex: 1;
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.expandable-box .box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.expandable-box .box-header h3 {
+  font-size: 18px;
+  color: #1f2937;
+}
+
+.expandable-box button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.expandable-box .box-content {
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.5;
+  max-height: 60px;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.expandable-box .box-content.expanded {
+  max-height: 300px;
+}
+
+/* EVENTS LIST */
+.events-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.events-list li {
+  margin-bottom: 8px;
+  padding-left: 10px;
+}
+
+/* GRAPH */
+.graph-box {
+  background-color: white;
+  padding: 20px;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 10px;
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.04);
+}
+</style>
+<body>
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="logo">CSP & Internship Portal</div>
+    <nav class="nav-links">
+      <a href="Student-Dashboard.html">Dashboard</a>
+      <a href="Student-Profile.html">Profile</a>
+      <a href="Student-Activity.html">Activities</a>
+      <a href="Student-Internship.html">Internships</a>
+      <a href="Student-Login.html">Logout</a>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="dashboard-container">
+    <h2>Welcome, Student!</h2>
+
+    <!-- STATS + VIEW BUTTONS -->
+    <div class="stats-grid">
+
+      <!-- Applications -->
+      <div class="stat-card">
+        <h3>Applications</h3>
+        <p>3 submitted</p>
+        <button class="msg-toggle" onclick="togglePanel('appPanel')">View Applications</button>
+        <div class="message-panel" id="appPanel">
+          <p><strong>Internship:</strong> Frontend Developer @ XYZ Tech</p>
+          <p><strong>Internship:</strong> Marketing Intern @ ABC Inc.</p>
+          <p><strong>CSP:</strong> Community Iftar Organizer</p>
+        </div>
+      </div>
+
+      <!-- Interviews -->
+      <div class="stat-card">
+        <h3>Interviews</h3>
+        <p>1 scheduled</p>
+        <button class="msg-toggle" onclick="togglePanel('interviewPanel')">View Interviews</button>
+        <div class="message-panel" id="interviewPanel">
+          <p><strong>XYZ Tech:</strong> 28-Apr-2025 @ 10:00AM</p>
+        </div>
+      </div>
+
+      <!-- CSP Activities -->
+      <div class="stat-card">
+        <h3>CSP Activities</h3>
+        <p>2 completed</p>
+        <button class="msg-toggle" onclick="togglePanel('activityPanel')">View Activities</button>
+        <div class="message-panel" id="activityPanel">
+          <p><strong>Blood Drive:</strong> Participated on 14-Apr-2025</p>
+          <p><strong>Iftar Setup:</strong> Completed on 18-Apr-2025</p>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="stat-card">
+        <h3>Messages</h3>
+        <button class="msg-toggle" onclick="togglePanel('messagePanel')">View Messages</button>
+        <div class="message-panel" id="messagePanel">
+          <p><strong>Admin:</strong> Your CSP activity was approved.</p>
+          <p><strong>HR:</strong> Interview confirmed for 28-Apr-2025.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- EVENTS + INTERNSHIP -->
+    <div class="double-box-row">
+      <section class="expandable-box">
+        <div class="box-header">
+          <h3>Upcoming Events</h3>
+          <button onclick="toggleBox('eventsBox')">Read More</button>
+        </div>
+        <div class="box-content" id="eventsBox">
+          <ul class="events-list">
+            <li><strong>Iftar Activity</strong> — 21-Apr-2025 @ 2:00PM (CSP)</li>
+            <li><strong>Career Workshop</strong> — 24-Apr-2025 @ 11:00AM (Internship)</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="expandable-box">
+        <div class="box-header">
+          <h3>Accepted Internship</h3>
+          <button onclick="toggleBox('internBox')">Read More</button>
+        </div>
+        <div class="box-content" id="internBox">
+          <p><strong>Company:</strong> XYZ Tech</p>
+          <p><strong>Role:</strong> Frontend Developer Intern</p>
+          <p><strong>Interview:</strong> 28-Apr-2025 @ 10:00AM</p>
+          <p><strong>Status:</strong> Accepted</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- APPLICATION GRAPH -->
+    <section class="graph-box">
+      <h3>Application Response Overview</h3>
+      <canvas id="appChart" width="280" height="160"></canvas>
+    </section>
+  </main>
+
+  <!-- SCRIPT -->
+  <script>
+    function toggleBox(id) {
+      const box = document.getElementById(id);
+      box.classList.toggle('expanded');
+    }
+
+    function togglePanel(id) {
+      const panel = document.getElementById(id);
+      panel.classList.toggle('show');
+    }
+
+    const ctx = document.getElementById('appChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Submitted', 'Under Review', 'Accepted', 'Rejected'],
+        datasets: [{
+          label: 'Applications',
+          data: [3, 1, 2, 1],
+          backgroundColor: ['#3b82f6', '#facc15', '#10b981', '#ef4444']
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: { beginAtZero: true, ticks: { precision: 0 } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student CSP Activities</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9fafb;
+      color: #1f2937;
+    }
+
+    .navbar {
+      background-color: #1d4ed8;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .nav-links a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      transition: background 0.2s;
+    }
+
+    .nav-links a:hover {
+      background-color: #3b82f6;
+    }
+
+    .activities-container {
+      padding: 40px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .activities-container h2 {
+      font-size: 28px;
+      margin-bottom: 30px;
+      color: #1e3a8a;
+    }
+
+    .activity-card {
+      background-color: white;
+      border-radius: 10px;
+      padding: 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .activity-card h3 {
+      margin-bottom: 8px;
+      color: #2563eb;
+    }
+
+    .activity-card p {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .desc {
+      color: #475569;
+      margin-bottom: 10px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .apply-btn, .read-more-btn {
+      background-color: #2563eb;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+
+    .read-more-btn {
+      background-color: #10b981;
+    }
+
+    .apply-btn:hover {
+      background-color: #1e40af;
+    }
+
+    .read-more-btn:hover {
+      background-color: #059669;
+    }
+
+    .apply-btn.applied {
+      background-color: #10b981;
+      cursor: not-allowed;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="logo">CSP & Internship Portal</div>
+    <nav class="nav-links">
+      <a href="Student-Dashboard.html">Dashboard</a>
+      <a href="Student-Profile.html">Profile</a>
+      <a href="Student-Activity.html">Activities</a>
+      <a href="Student-Internship.html">Internships</a>
+      <a href="Student-Login.html">Logout</a>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="activities-container">
+    <h2>Available CSP Activities</h2>
+    <div id="activityList"></div>
+  </main>
+
+  <!-- SCRIPT -->
+  <script>
+    // Simulated fetched data from admin/employee
+    const cspActivities = [
+      {
+        id: 1,
+        name: "Blood Donation Camp",
+        date: "20-Apr-2025",
+        type: "CSP",
+        shortDesc: "Donate blood and help save lives in this organized university effort.",
+        fullDesc: "This event is hosted by the Student Medical Society in collaboration with a local hospital. All volunteers will receive certificates and refreshments."
+      },
+      {
+        id: 2,
+        name: "Campus Clean-Up",
+        date: "25-Apr-2025",
+        type: "CSP",
+        shortDesc: "Join our clean campus initiative led by Environmental Society.",
+        fullDesc: "The clean-up will target major areas of the campus including parking zones, cafeteria surroundings, and green spaces. Gloves and materials will be provided."
+      },
+      {
+        id: 3,
+        name: "Community Iftar Organizer",
+        date: "28-Apr-2025",
+        type: "CSP",
+        shortDesc: "Help organize an iftar event for students and staff during Ramadan.",
+        fullDesc: "Volunteers will assist in decoration, food distribution, and maintaining cleanliness during the event. Excellent opportunity for CSP hours."
+      }
+    ];
+
+    const appliedActivities = JSON.parse(localStorage.getItem("appliedCSP") || "[]");
+
+    const container = document.getElementById("activityList");
+
+    cspActivities.forEach(activity => {
+      const card = document.createElement("div");
+      card.className = "activity-card";
+
+      card.innerHTML = `
+        <h3>${activity.name}</h3>
+        <p><strong>Date:</strong> ${activity.date}</p>
+        <p><strong>Type:</strong> ${activity.type}</p>
+        <p class="desc" id="short-${activity.id}">${activity.shortDesc}</p>
+        <p class="desc hidden" id="full-${activity.id}">${activity.fullDesc}</p>
+        <div class="btn-group">
+          <button class="read-more-btn" onclick="toggleReadMore(${activity.id})">Read More</button>
+          <button class="apply-btn" id="apply-${activity.id}" onclick="applyActivity(${activity.id})">Apply</button>
+        </div>
+      `;
+
+      // If already applied, update button
+      if (appliedActivities.includes(activity.id)) {
+        const btn = card.querySelector(`#apply-${activity.id}`);
+        btn.innerText = "Applied";
+        btn.classList.add("applied");
+        btn.disabled = true;
+      }
+
+      container.appendChild(card);
+    });
+
+    function toggleReadMore(id) {
+      const shortDesc = document.getElementById(`short-${id}`);
+      const fullDesc = document.getElementById(`full-${id}`);
+
+      shortDesc.classList.toggle("hidden");
+      fullDesc.classList.toggle("hidden");
+    }
+
+    function applyActivity(id) {
+      const btn = document.getElementById(`apply-${id}`);
+      btn.innerText = "Applied";
+      btn.disabled = true;
+      btn.classList.add("applied");
+
+      const updatedList = [...appliedActivities, id];
+      localStorage.setItem("appliedCSP", JSON.stringify(updatedList));
+    }
+  </script>
+</body>
+</html>

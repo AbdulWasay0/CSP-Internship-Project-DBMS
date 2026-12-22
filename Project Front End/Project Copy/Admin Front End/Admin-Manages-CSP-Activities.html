@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - CSP Requests</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f8fafc;
+      color: #1f2937;
+    }
+    header {
+      background-color: #1e40af;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 10px 16px;
+      background-color: #1e40af;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .back-btn:hover {
+      background-color: #1d4ed8;
+    }
+    .request {
+      padding: 20px;
+      background-color: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    .request p {
+      margin-bottom: 8px;
+    }
+    .btn {
+      padding: 6px 12px;
+      margin-right: 8px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .approve { background-color: #10b981; color: white; }
+    .reject { background-color: #ef4444; color: white; }
+  </style>
+</head>
+<body>
+  <header>Admin Panel - CSP Requests</header>
+  <div class="container">
+    <a href="Admin-Dashboard.html" class="back-btn">&larr; Back to Dashboard</a>
+    <h2 style="margin-bottom: 20px;">Pending CSP Requests</h2>
+
+    <div id="requestList"></div>
+  </div>
+
+  <script>
+    const requests = [
+      {
+        student: "Umar Farooq",
+        activity: "Iftar Distribution Program",
+        date: "2025-04-20"
+      },
+      {
+        student: "Hina Aslam",
+        activity: "Campus Cleanup Drive",
+        date: "2025-04-21"
+      }
+    ];
+
+    function loadRequests() {
+      const container = document.getElementById("requestList");
+      container.innerHTML = "";
+
+      requests.forEach((req, index) => {
+        const div = document.createElement("div");
+        div.className = "request";
+        div.innerHTML = `
+          <p><strong>Student:</strong> ${req.student}</p>
+          <p><strong>Activity:</strong> ${req.activity}</p>
+          <p><strong>Date Applied:</strong> ${req.date}</p>
+          <button class="btn approve" onclick="handleDecision(${index}, 'approved')">Approve</button>
+          <button class="btn reject" onclick="handleDecision(${index}, 'rejected')">Reject</button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function handleDecision(index, decision) {
+      alert(`Request ${decision.toUpperCase()}`);
+      requests.splice(index, 1);
+      loadRequests();
+    }
+
+    window.onload = loadRequests;
+  </script>
+</body>
+</html>
